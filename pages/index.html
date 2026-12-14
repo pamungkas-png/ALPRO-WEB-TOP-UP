@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d18" />
+    <meta name="description" content="Top up game favorit dengan proses praktis dan pilihan pembayaran beragam." />
+    <title>LevelUp — Top Up Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <section class="auth-screen hidden" id="authScreen">
+      <div class="auth-card">
+        <a class="brand auth-brand" href="#" aria-label="LevelUp">
+          <span class="brand-mark">L</span>
+          <span>LEVEL<span class="brand-accent">UP</span></span>
+        </a>
+        <span class="step-label">AKUN LEVELUP</span>
+        <h1 id="authTitle">Selamat datang kembali</h1>
+        <p id="authDescription" class="section-description">Masuk untuk melanjutkan top up dan melihat riwayat transaksi akunmu.</p>
+        <form id="authForm">
+          <label class="field-label" for="authUsername">Username</label>
+          <input id="authUsername" name="username" type="text" placeholder="Username kamu" minlength="3" maxlength="20" autocomplete="username" required />
+          <label class="field-label" for="authPassword">Password</label>
+          <input id="authPassword" name="password" type="password" placeholder="Minimal 8 karakter" minlength="8" autocomplete="current-password" required />
+          <p id="authError" class="auth-error" role="alert" aria-live="polite"></p>
+          <button id="authSubmit" class="primary full-width" type="submit">Masuk <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">
+          <span id="authSwitchText">Belum punya akun?</span>
+          <button id="authSwitchBtn" class="text-button" type="button">Daftar</button>
+        </p>
+        <p class="auth-disclaimer">Demo lokal: akun hanya tersimpan di browser ini dan bukan autentikasi untuk penggunaan produksi.</p>
+      </div>
+    </section>
+
+    <div class="page-shell" id="appShell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="LevelUp beranda">
+          <span class="brand-mark">L</span>
+          <span>LEVEL<span class="brand-accent">UP</span></span>
+        </a>
+        <nav class="topbar-links" aria-label="Navigasi utama">
+          <a class="active" href="#topup">Top Up</a>
+          <a href="#history">Riwayat</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+        <div class="account-menu hidden" id="accountMenu">
+          <span class="account-name"><span class="secure-dot"></span><span id="currentUsername"></span></span>
+          <button id="logoutBtn" class="logout-button" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="topup">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> TEMAN PUSH RANK KAMU</span>
+            <h1>Top up cepat.<br /><span>Akun Makin Sultan</span></h1>
+            <p>Pilih game favorit, tentukan nominal, dan lanjutkan pesanan dalam beberapa langkah mudah.</p>
+            <div class="hero-perks">
+              <span><span class="perk-check">✓</span> Proses praktis & Cepat secepat kilat</span>
+              <span><span class="perk-check">✓</span> Banyak pilihan bayar</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-core"><span>LVL</span><strong>UP</strong></div>
+            <span class="float-chip chip-top">GAME ON</span>
+            <span class="float-chip chip-bottom">⚡ LET'S PLAY</span>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <div class="panel">
+            <section class="card game-card">
+              <div class="section-heading">
+                <div>
+                  <span class="step-label">LANGKAH 01</span>
+                  <h2>Pilih game favorit</h2>
+                </div>
+                <span class="heading-icon" aria-hidden="true">⌄</span>
+              </div>
+              <p class="section-description">Pilih game yang ingin kamu top up.</p>
+              <div id="gameList" class="options game-options"></div>
+            </section>
+
+            <section class="card hidden" id="userSection">
+              <div class="section-heading">
+                <div>
+                  <span class="step-label">LANGKAH 02</span>
+                  <h2>Masukkan detail akun</h2>
+                </div>
+                <span class="step-number">02</span>
+              </div>
+              <p class="section-description">Pastikan User ID sudah benar sebelum melanjutkan.</p>
+              <label class="field-label" for="userId">User ID</label>
+              <input id="userId" type="text" placeholder="Contoh: gamer123" maxlength="30" autocomplete="off" />
+              <button id="nextStepBtn" class="primary full-width">Pilih nominal <span aria-hidden="true">→</span></button>
+            </section>
+
+            <section class="card hidden" id="itemSection">
+              <div class="section-heading">
+                <div>
+                  <span class="step-label">LANGKAH 03</span>
+                  <h2>Pilih nominal top up</h2>
+                </div>
+                <span class="step-number">03</span>
+              </div>
+              <p class="section-description">Pilih paket yang sesuai dengan kebutuhanmu.</p>
+              <div id="itemList" class="options item-options"></div>
+            </section>
+
+            <section class="card hidden" id="paymentSection">
+              <div class="section-heading">
+                <div>
+                  <span class="step-label">LANGKAH 04</span>
+                  <h2>Metode pembayaran</h2>
+                </div>
+                <span class="step-number">04</span>
+              </div>
+              <p class="section-description">Pilih metode pembayaran yang tersedia.</p>
+              <div id="paymentList" class="options payment-options"></div>
+            </section>
+
+            <section class="card hidden" id="confirmSection">
+              <div class="section-heading">
+                <div>
+                  <span class="step-label">LANGKAH 05</span>
+                  <h2>Periksa pesananmu</h2>
+                </div>
+                <span class="step-number">05</span>
+              </div>
+              <p class="section-description">Pastikan semua detail pesanan sudah sesuai.</p>
+              <div id="summary" class="summary"></div>
+              <div class="actions">
+                <button id="confirmBtn" class="primary">Konfirmasi pesanan <span aria-hidden="true">→</span></button>
+                <button id="cancelBtn" class="secondary">Kembali</button>
+              </div>
+              <p class="demo-note">Pembayaran pada halaman ini merupakan simulasi.</p>
+            </section>
+
+            <section class="card hidden qris-payment-card" id="qrisSection">
+              <div class="section-heading">
+                <div>
+                  <span class="step-label">PEMBAYARAN QRIS</span>
+                  <h2>Scan untuk membayar</h2>
+                </div>
+                <span class="step-number">QR</span>
+              </div>
+              <p class="section-description">Scan kode QR dengan aplikasi pembayaran yang mendukung QRIS.</p>
+              <div class="qris-payment-layout">
+                <div class="qris-large">
+                  <img src="../assets/images/QRIS.png" alt="Kode pembayaran QRIS" />
+                </div>
+                <div class="qris-order-details">
+                  <span class="qris-amount-label">TOTAL PEMBAYARAN</span>
+                  <strong id="qrisTotal" class="qris-total"></strong>
+                  <p>Order ID: <strong id="qrisOrderId"></strong></p>
+                  <p class="demo-note">Ini simulasi. Pembayaran tidak diverifikasi otomatis; tombol di bawah hanya menyelesaikan simulasi transaksi.</p>
+                </div>
+              </div>
+              <div class="actions">
+                <button id="qrisPaidBtn" class="primary" type="button">Saya sudah membayar <span aria-hidden="true">→</span></button>
+                <button id="qrisBackBtn" class="secondary" type="button">Kembali ke pesanan</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="card history-panel" id="history">
+            <div class="history-header">
+              <div>
+                <span class="step-label">AKTIVITAS</span>
+                <h2>Riwayat transaksi</h2>
+              </div>
+              <button id="clearHistoryBtn" class="danger small">Hapus</button>
+            </div>
+            <p class="section-description">Transaksi yang tersimpan di perangkat ini.</p>
+            <div id="historyList" class="history-list"></div>
+            <div class="history-footnote"><span class="secure-dot"></span> Data tersimpan secara lokal di browser</div>
+          </aside>
+        </div>
+
+      </main>
+      <footer class="footer"><span>LEVELUP</span> · TOP UP GAME FAVORITMU</footer>
+    </div>
+    <script src="../assets/js/stock-manager.js?v=3" data-api-url="../api/stock-api.php"></script>
+    <script src="../assets/js/script.js?v=3"></script>
+  </body>
+</html>

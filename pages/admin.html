@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d18" />
+    <title>LevelUp — Admin Stok</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <div class="page-shell admin-page">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="LevelUp">
+          <span class="brand-mark">L</span>
+          <span>LEVEL<span class="brand-accent">UP</span></span>
+        </a>
+        <nav class="topbar-links" aria-label="Navigasi admin">
+          <a class="active" href="admin.html">Kelola Stok</a>
+          <a href="index.html">Halaman Pembeli</a>
+        </nav>
+      </header>
+      <main>
+        <section class="card inventory-panel" id="inventory">
+          <div class="section-heading">
+            <div>
+              <span class="step-label">ADMIN</span>
+              <h2>Kelola stok ketersediaan</h2>
+            </div>
+            <span class="step-number">CRUD</span>
+          </div>
+          <p class="section-description">Halaman ini khusus untuk admin. Perubahan langsung memengaruhi pilihan top up pembeli.</p>
+          <form id="adminLoginForm" class="admin-login-form">
+            <h3>Login admin</h3>
+            <label class="stock-field">
+              <span class="field-label">Username</span>
+              <input id="adminUsername" type="text" autocomplete="username" required />
+            </label>
+            <label class="stock-field">
+              <span class="field-label">Password</span>
+              <input id="adminPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <button id="adminLoginSubmit" class="primary" type="submit">Masuk sebagai admin</button>
+            <p id="adminLoginMessage" class="stock-message" role="alert"></p>
+          </form>
+          <div id="adminStockContent" class="hidden">
+            <form id="stockForm" class="stock-form">
+              <label class="stock-field">
+                <span class="field-label">Game</span>
+                <select id="stockGame" name="game" required>
+                  <option value="0">Mobile Legends</option>
+                  <option value="1">Free Fire</option>
+                  <option value="2">PUBG Mobile</option>
+                  <option value="3">Genshin Impact</option>
+                </select>
+              </label>
+              <label class="stock-field">
+                <span class="field-label">Nama paket</span>
+                <input id="stockName" name="name" type="text" maxlength="60" placeholder="Contoh: 100 Diamond" required />
+              </label>
+              <label class="stock-field">
+                <span class="field-label">Harga (Rp)</span>
+                <input id="stockPrice" name="price" type="number" min="1" step="1" placeholder="25000" required />
+              </label>
+              <label class="stock-field">
+                <span class="field-label">Jumlah stok</span>
+                <input id="stockQuantity" name="quantity" type="number" min="0" step="1" placeholder="10" required />
+              </label>
+              <div class="stock-form-actions">
+                <button id="stockSubmit" class="primary" type="submit">Tambah stok</button>
+                <button id="stockCancelEdit" class="secondary hidden" type="button">Batal edit</button>
+              </div>
+            </form>
+            <p id="stockMessage" class="stock-message" role="status" aria-live="polite"></p>
+            <div id="stockList" class="stock-list"></div>
+            <button id="adminLogout" class="secondary" type="button">Keluar admin</button>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><span>LEVELUP</span> · ADMIN STOK</footer>
+    </div>
+    <script>
+      window.LEVELUP_GAMES = ['Mobile Legends', 'Free Fire', 'PUBG Mobile', 'Genshin Impact'];
+    </script>
+    <script src="../assets/js/stock-manager.js?v=3" data-api-url="../api/stock-api.php"></script>
+  </body>
+</html>
